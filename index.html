@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="light">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#f7f5ff" />
+    <meta
+      name="description"
+      content="Uji kecepatan dan akurasi mengetikmu dengan tes mengetik interaktif."
+    />
+    <title>Typeflow — Tes Mengetik</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styling.css" />
+    <script src="script.js" defer></script>
+  </head>
+  <body>
+    <main class="app-shell">
+      <header class="topbar">
+        <a class="brand" href="#" aria-label="Typeflow beranda">
+          <span class="brand-mark" aria-hidden="true">&gt;_</span>
+          <span>@NIB typeflow<span class="brand-period">.</span></span>
+        </a>
+        <div class="topbar-actions">
+          <div class="topbar-note">
+            <span class="live-dot" aria-hidden="true"></span>
+            <span>RUANG LATIHAN</span>
+          </div>
+          <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Aktifkan tema gelap" title="Aktifkan tema gelap">
+            <span id="theme-icon" aria-hidden="true">☾</span>
+            <span id="theme-label">Gelap</span>
+          </button>
+        </div>
+      </header>
+
+      <section class="intro" aria-labelledby="page-title">
+        <p class="eyebrow"><span>01</span> LATIHAN MENGETIK</p>
+        <h1 id="page-title">Temukan ritmemu<span>.</span></h1>
+        <p class="intro-copy">
+          Fokus, mulai mengetik, dan lihat seberapa cepat jemarimu bergerak.
+        </p>
+      </section>
+
+      <section class="test-card" aria-label="Tes mengetik">
+        <div class="test-toolbar">
+          <div class="mode-switch" role="group" aria-label="Pilih durasi tes">
+            <button class="mode-button" type="button" data-duration="15">15 dtk</button>
+            <button class="mode-button active" type="button" data-duration="30" aria-pressed="true">30 dtk</button>
+            <button class="mode-button" type="button" data-duration="60" aria-pressed="false">60 dtk</button>
+          </div>
+          <button class="restart-button" id="restart-button" type="button" aria-label="Mulai ulang tes">
+            <span class="restart-icon" aria-hidden="true">↻</span>
+            <span>Ulangi</span>
+            <kbd>esc</kbd>
+          </button>
+        </div>
+
+        <div class="stats-row" aria-live="polite">
+          <div class="stat">
+            <span class="stat-label">KECEPATAN</span>
+            <span class="stat-value"><span id="wpm">0</span><small> wpm</small></span>
+          </div>
+          <div class="stat">
+            <span class="stat-label">AKURASI</span>
+            <span class="stat-value"><span id="accuracy">100</span><small>%</small></span>
+          </div>
+          <div class="stat">
+            <span class="stat-label">WAKTU</span>
+            <span class="stat-value timer-value" id="timer">30<small> dtk</small></span>
+          </div>
+          <div class="stat stat-errors">
+            <span class="stat-label">KESALAHAN</span>
+            <span class="stat-value" id="errors">0</span>
+          </div>
+        </div>
+
+        <div class="progress-track" aria-hidden="true">
+          <div class="progress-fill" id="progress-fill"></div>
+        </div>
+
+        <button class="typing-area" id="typing-area" type="button" aria-label="Area teks latihan">
+          <span class="typing-text" id="typing-text"></span>
+          <span class="focus-hint" id="focus-hint"><span class="hint-key">mulai mengetik</span> untuk memulai</span>
+        </button>
+        <textarea
+          id="typing-input"
+          class="typing-input"
+          aria-label="Ketik teks latihan di sini"
+          autocomplete="off"
+          autocapitalize="off"
+          spellcheck="false"
+          inputmode="text"
+        ></textarea>
+
+        <div class="test-footer">
+          <span class="keyboard-hint"><kbd>tab</kbd> + <kbd>enter</kbd> untuk fokus</span>
+          <span id="word-count">0 / 0 kata</span>
+        </div>
+      </section>
+
+      <section class="result-card" id="result-card" aria-live="polite" hidden>
+        <div class="result-icon" aria-hidden="true">✦</div>
+        <div>
+          <p class="eyebrow">SESI SELESAI</p>
+          <h2>Kerja bagus<span>.</span></h2>
+          <p class="result-copy" id="result-copy"></p>
+        </div>
+        <button class="result-restart" id="result-restart" type="button">Coba lagi <span aria-hidden="true">↗</span></button>
+      </section>
+
+      <footer class="page-footer">
+        <span>Dibuat untuk menemukan flow-mu.</span>
+        <span class="footer-mark">TYPEFLOW <span>© 2025</span></span>
+      </footer>
+    </main>
+  </body>
+</html>
